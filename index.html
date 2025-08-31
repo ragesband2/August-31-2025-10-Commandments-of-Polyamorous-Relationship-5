@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Commandments of Polyamorous Relationship</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .glow-text {
+            transition: all 0.5s ease-in-out;
+            filter: drop-shadow(0 0 5px currentColor);
+        }
+        
+        .commandment-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .image-container img {
+            transition: filter 2s ease;
+        }
+        
+        .playing {
+            border: 2px solid #ff6b6b;
+            background-color: #fff5f5;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Commandment data
+        const commandments = [
+            {
+                id: 1,
+                title: "Huwag magsex sa iyong ex-partner mula sa monogamous na relasyon.",
+                strength: "Pag-iwas sa Ex",
+                description: "Huwag magsex o magpakantot sa dating partner."
+            },
+            {
+                id: 2,
+                title: "Huwag maging tanga sa pagpapakantot; kung iniwan mo na ang ex, huwag gumawa ng bigami.",
+                strength: "Anti-Jealousy",
+                description: "Tinuturing na \"materyal\" ang mga partner (tulad ng \"natakan na pagkain\")."
+            },
+            {
+                id: 3,
+                title: "Ang mga third party ay nais na umalis ang ex para walang selos dahil 'ako lang ang akin.'",
+                strength: "Anti-Jealousy",
+                description: "Tinuturing na \"materyal\" ang mga partner (tulad ng \"natakan na pagkain\")."
+            },
+            {
+                id: 4,
+                title: "Walang selosa kapag may natitirang 'putahe' (pagkain/metapor para sa partner).",
+                strength: "Anti-Jealousy",
+                description: "Tinuturing na \"materyal\" ang mga partner (tulad ng \"natakan na pagkain\")."
+            },
+            {
+                id: 5,
+                title: "Ayaw sa babae na taken (may kasal/pasibo); iwasan ang adulterya.",
+                strength: "Anti-Jealousy",
+                description: "Tinuturing na \"materyal\" ang mga partner (tulad ng \"natakan na pagkain\")."
+            },
+            {
+                id: 6,
+                title: "Tumanda ng 30 para magkaroon ng 100 na relasyon.",
+                strength: "Quantity Over Quality",
+                description: "Layunin ang maraming relasyon sa bawat edad (100 → 1,000 → 1 milyon)."
+            },
+            {
+                id: 7,
+                title: "Tumanda ng 40 para magkaroon ng 1,000 na relasyon.",
+                strength: "Quantity Over Quality",
+                description: "Layunin ang maraming relasyon sa bawat edad (100 → 1,000 → 1 milyon)."
+            },
+            {
+                id: 8,
+                title: "Tumanda ng 50 para mag-imbita ng 1 milyon na jowa sa \"concubinage party.\"",
+                strength: "Quantity Over Quality",
+                description: "Layunin ang maraming relasyon sa bawat edad (100 → 1,000 → 1 milyon)."
+            },
+            {
+                id: 9,
+                title: "Huwag manatiling 1:1 (monogamous)—ipunin mo sa impyerno ang ganitong uri ng pag-ibig.",
+                strength: "Criticism sa Monogamy",
+                description: "Itinuturing na \"tanga\" at \"impuryentong\" ang 1:1 na relasyon."
+            },
+            {
+                id: 10,
+                title: "Lifelong womanizer ang layunin; lumipat sa 'maraming isda' (maraming partner). Lahat sila mahal mo, at sila rin ay reciprocate ng love. 'Faithful' ay imbitado lahat—kung may umalis, siya ang tanga. Mahalaga kang nanatili sa 'party.' Kapag nakabiti, hinahanap mo trilyon at libo-libo para sa Bagong Taon, kalimutan ang lumang ex. Nandito na ang polygamy era!!! Para hindi ka masira ang utak—50/50 (monogamy) ay hindi sapat kumpara sa ex mo!!!",
+                strength: "Superficial Love",
+                description: "Ginagamit ang \"maraming isda\" na analogiya, kung saan ang pagmamahal ay palitan-palitan at walang tunay na komitment."
+            }
+        ];
+
+        function CommandmentItem({ commandment }) {
+            const [isPlaying, setIsPlaying] = useState(false);
+            const [currentColor, setCurrentColor] = useState("text-gray-800");
+            
+            const colors = ["text-red-500", "text-blue-500", "text-green-500", "text-purple-500", "text-yellow-500"];
+            
+            const playVoice = () => {
+                if (!isPlaying) {
+                    setIsPlaying(true);
+                    
+                    // Change color with glow effect
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    setCurrentColor(randomColor);
+                    
+                    // Simulate voice playback
+                    setTimeout(() => {
+                        setIsPlaying(false);
+                        setCurrentColor("text-gray-800");
+                    }, 2000);
+                }
+            };
+
+            return (
+                <div className="commandment-item bg-white rounded-lg shadow-md p-6 mb-4 cursor-pointer transition-all duration-300 hover:shadow-xl" onClick={playVoice}>
+                    <div className="flex flex-col md:flex-row gap-6">
+                        <div className="image-container w-full md:w-1/4">
+                            <img 
+                                src={`https://picsum.photos/seed/${commandment.id}/150/150.jpg`} 
+                                alt={`Commandment ${commandment.id}`} 
+                                className="rounded-lg w-full h-auto object-cover"
+                            />
+                        </div>
+                        <div className="w-full md:w-3/4">
+                            <h3 className={`font-bold text-xl mb-2 glow-text ${currentColor}`}>{commandment.title}</h3>
+                            <p className="text-sm text-gray-600 mb-2">Kalakasan: {commandment.strength}</p>
+                            <p className="text-gray-800">{commandment.description}</p>
+                            {isPlaying && (
+                                <div className="mt-3 flex items-center justify-between">
+                                    <span className="text-sm text-green-600 font-semibold">🔊 Playing...</span>
+                                    <div className="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                        <div className="h-full bg-green-500 animate-pulse" style={{ width: '60%' }}></div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <div className="max-w-4xl mx-auto">
+                    <header className="text-center mb-8">
+                        <h1 className="text-3xl font-bold text-gray-800 mb-2">10 Commandments of Polyamorous Relationship</h1>
+                        <p className="text-gray-600">Click on any item to hear the voice narration with visual effects!</p>
+                    </header>
+                    
+                    <main>
+                        {commandments.map(commandment => (
+                            <CommandmentItem key={commandment.id} commandment={commandment} />
+                        ))}
+                    </main>
+                    
+                    <footer className="mt-12 text-center text-gray-500 text-sm">
+                        <p>Note: This content contains satirical commentary on relationship dynamics.</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
